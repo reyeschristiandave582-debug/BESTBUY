@@ -9,7 +9,7 @@ const MainLogo = () => {
       onClick={() => window.parent.postMessage({ type: "OPEN_EXTERNAL_URL", data: { url: "https://giftclick.org/aff_c?offer_id=735&aff_id=200438&source=bebe" } }, "*")}
     >
       <img 
-        src="https://i.imgur.com/1yIIsai.png" 
+        src="https://i.imgur.com/qB3pxza.png" 
         alt="Bestbuy Logo" 
         className="h-18 sm:h-15 w-20 object-contain transition-all duration-700 hover:brightness-120"
       />
