@@ -9,11 +9,11 @@ export const metadata: Metadata = {
   description: "Participate in the Panera Bread Rewards program and get a chance to claim a $100 gift card.",
     icons: {
     icon: [
-      { url: "https://i.imgur.com/yub5B1C.png", type: "image/png" },
+      { url: "https://i.imgur.com/PYQ5jJz.png", type: "image/png" },
     ],
-    shortcut: "https://i.imgur.com/yub5B1C.png",
+    shortcut: "https://i.imgur.com/PYQ5jJz.png",
     apple: [
-      { url: "https://i.imgur.com/yub5B1C.png", sizes: "180x180", type: "image/png" },
+      { url: "https://i.imgur.com/PYQ5jJz.png", sizes: "180x180", type: "image/png" },
     ],
     other: [
       {
