@@ -1,68 +1,84 @@
-import React from 'react';
-import { Star, Sparkles, Heart, Gift } from 'lucide-react';
-import Image from 'next/image';
+"use client";
 
-const AnimatedBackground = () => {
+import React, { useState, useEffect } from "react";
+import { Clock, Sparkles } from "lucide-react";
+
+/**
+ * AnnouncementBar Component
+ * 
+ * A sticky top bar with a countdown timer, sparkle icons, and a shimmering bottom border.
+ * Built to pixel-perfect accuracy using Next.js 15, TypeScript, and Tailwind CSS.
+ */
+const AnnouncementBar = () => {
+  // Initial time set to 5 minutes (300 seconds)
+  const [timeLeft, setTimeLeft] = useState(300);
+
+  useEffect(() => {
+    if (timeLeft <= 0) return;
+
+    const timer = setInterval(() => {
+      setTimeLeft((prev) => prev - 1);
+    }, 1000);
+
+    return () => clearInterval(timer);
+  }, [timeLeft]);
+
+  // Format time as M:SS
+  const formatTime = (seconds: number) => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, "0")}`;
+  };
+
   return (
-    <>
-      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-20">
-        <Heart className="absolute top-20 left-10 w-8 h-8 text-green-500 animate-rotate-slow" />
-        <Star className="absolute top-40 left-10 w-8 h-8 text-accent animate-float-spin" />
-        <Sparkles className="absolute top-32 right-16 w-8 h-8 text-accent animate-twinkle" />
-        <Gift className="absolute bottom-40 left-16 w-8 h-8 text-green-500 animate-rotate-reverse" />
-        <Star className="absolute bottom-60 right-20 w-8 h-8 text-accent animate-float-gentle" />
-        <Heart className="absolute top-1/2 left-8 w-8 h-8 text-green-500 animate-rotate-slow" />
-        <Sparkles className="absolute top-1/3 right-12 w-8 h-8 text-accent animate-float-spin" />
+    <div className="sticky top-0 z-50 w-full bg-[#0046be] border-b border-[#0046be]/30 py-1.5 px-4 shadow-[0_4px_20px_rgba(0,0,0,0.3)] backdrop-blur-md">
+      {/* Sparkle Icons Overlay */}
+      <div className="absolute inset-0 pointer-events-none overflow-hidden opacity-20">
+        <Sparkles 
+          className="absolute left-[10%] top-1/2 -translate-y-1/2 w-4 h-4 text-white animate-pulse" 
+          strokeWidth={1.5}
+        />
+        <Sparkles 
+          className="absolute right-[10%] top-1/2 -translate-y-1/2 w-4 h-4 text-white animate-pulse" 
+          strokeWidth={1.5}
+        />
       </div>
 
-      <div className="fixed inset-0 pointer-events-none overflow-hidden opacity-15">
-          <Image
-            src="https://i.imgur.com/FQD3iUG.png"
-            alt=""
-            width={100}
-            height={100}
-            className="absolute top-20 left-10 w-17 h-17 object-contain animate-float-gentle delay-1000"
-          />
-          <Image
-            src="https://i.imgur.com/nSxjx4D.png"
-            alt=""
-            width={160}
-            height={160}
-            className="absolute top-32 right-10 w-20 h-20 object-contain animate-float-gentle"
-          />
-          <Image
-            src="https://i.imgur.com/jR0W50S.png"
-            alt=""
-            width={160}
-            height={160}
-            className="absolute top-1/3 left-20 w-20 h-20 object-contain animate-float-gentle"
-          />
-          <Image
-            src="https://i.imgur.com/o6kBmcF.png"
-            alt=""
-            width={160}
-            height={160}
-            className="absolute top-1/1 right-24 w-20 h-20 object-contain animate-float-gentle"
-          />
-          <Image
-            src="https://i.imgur.com/ExNwTXp.png"
-            alt=""
-            width={160}
-            height={160}
-            className="absolute bottom-40 left-16 w-20 h-20 object-contain animate-float-gentle"
-          />
-          <Image
-            src="https://i.imgur.com/EU5sUvS.png"
-            alt=""
-            width={80}
-            height={80}
-            className="absolute bottom-32 right-20 w-20 h-20 object-contain animate-float-gentle"
-          />
+      {/* Main Content Container */}
+      <div className="relative z-10 flex flex-col items-center justify-center max-w-xl mx-auto">
+        {/* Top Row: Timer Message */}
+        <div className="flex items-center justify-center gap-3">
+          <div className="flex items-center justify-center gap-2 text-center">
+            <Clock 
+              className="w-3.5 h-3.5 text-[#ffffff] animate-pulse shrink-0" 
+              strokeWidth={2.5}
+            />
+            <p className="text-[#ffffff] text-[12px] font-bold tracking-tight text-center">
+              You have{" "}
+              <span className="text-[#ffffff] tabular-nums font-black">
+                {formatTime(timeLeft)}
+              </span>{" "}
+              minutes left to unlock your Bestbuy reward
+            </p>
+          </div>
+        </div>
+
+        {/* Bottom Row: Subtext with decorative lines */}
+        <div className="flex items-center gap-2 mt-0.5">
+          <div className="h-[1px] w-4 bg-[#ffffff]"></div>
+          <p className="text-[#ffffff] text-[9px] uppercase tracking-[0.15em] font-bold">
+            Complete the steps before access expires
+          </p>
+          <div className="h-[1px] w-4 bg-[#ffffff]"></div>
+        </div>
       </div>
-    </>
+
+      {/* Shimmering Bottom Border Accent */}
+      <div className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-transparent via-[#000001] to-transparent w-full opacity-50 overflow-hidden">
+        <div className="absolute inset-0 bg-white/20 animate-shine"></div>
+      </div>
+    </div>
   );
 };
 
-
-export default AnimatedBackground;
-
+export default AnnouncementBar;
